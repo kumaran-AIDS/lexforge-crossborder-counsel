@@ -2,7 +2,7 @@ import { streamResponse, GatewayError } from "@lovable.dev/ai-gateway";
 
 const MODEL = "openai/gpt-6.1-sol" as const;
 
-type Input = Parameters<typeof streamResponse<typeof MODEL>>[0]["input"];
+type Input = NonNullable<Parameters<typeof streamResponse<typeof MODEL>>[0]["input"]>;
 
 async function collect(payload: Parameters<typeof streamResponse<typeof MODEL>>[0]) {
   try {

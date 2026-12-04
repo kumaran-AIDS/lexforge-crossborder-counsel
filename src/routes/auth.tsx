@@ -37,7 +37,7 @@ function AuthPage() {
 
   async function social(p: "google" | "lovable") {
     const r = await lovable.auth.signInWithOAuth(p, { redirect_uri: window.location.origin });
-    if (r.error) return toast.error("Sign-in failed. Please try again.");
+    if (r.error) { toast.error("Sign-in failed. Please try again."); return; }
     if (r.redirected) return;
     navigate({ to: "/dashboard" });
   }
@@ -45,7 +45,7 @@ function AuthPage() {
     e.preventDefault(); setBusy(true);
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     navigate({ to: "/dashboard" });
   }
   async function signUp(e: React.FormEvent) {
@@ -55,13 +55,13 @@ function AuthPage() {
       options: { emailRedirectTo: window.location.origin + "/dashboard", data: { full_name: name } },
     });
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Check your email to confirm your account.");
   }
   async function forgot() {
-    if (!email) return toast.error("Enter your email first.");
+    if (!email) { toast.error("Enter your email first."); return; }
     const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Password reset link sent.");
   }
 
